@@ -5,16 +5,19 @@ public class MyStack<E> {
 
     public void push(E item) {
         // TODO: Implement push
+        list.add(item);
     }
 
     public E pop() {
         // TODO: Implement pop
-        return null;
+        E item = list.get(getSize() - 1);
+        list.remove(getSize() - 1);
+        return item;
     }
 
     public E peek() {
         // TODO: Implement peek
-        return null;
+        return list.get(getSize() - 1);
     }
 
     public boolean isEmpty() {
@@ -30,6 +33,20 @@ public class MyStack<E> {
     }
 
     public static void main(String[] args) {
-        // TODO: Add test code here
+        /**
+         * Pushing three strings
+         * Printing the stack after each push
+         * Popping and printing elements
+         */
+        MyStack stack = new MyStack();
+
+        //Pushing three strings AND printing the stack after each push 
+        stack.push('A');
+        System.out.println(stack);
+
+        stack.push('B');
+
+        stack.push('C');
+
     }
 }
