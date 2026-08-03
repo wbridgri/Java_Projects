@@ -10,6 +10,8 @@ public class MyStack<E> {
 
     public E pop() {
         // TODO: Implement pop
+        if(isEmpty())
+            return null;
         E item = list.get(getSize() - 1);
         list.remove(getSize() - 1);
         return item;
@@ -17,6 +19,8 @@ public class MyStack<E> {
 
     public E peek() {
         // TODO: Implement peek
+        if(isEmpty())
+            return null;
         return list.get(getSize() - 1);
     }
 
@@ -38,15 +42,20 @@ public class MyStack<E> {
          * Printing the stack after each push
          * Popping and printing elements
          */
-        MyStack stack = new MyStack();
+        MyStack<String> stack = new MyStack<>();
 
         //Pushing three strings AND printing the stack after each push 
-        stack.push('A');
+        stack.push("A");
         System.out.println(stack);
+        stack.push("B");
+        System.out.println(stack);
+        stack.push("C");
+        System.out.println(stack);
+        //Popping AND printing elements
+        System.out.println(stack.pop());
+        System.out.println(stack.pop());
+        System.out.println(stack.pop());
 
-        stack.push('B');
-
-        stack.push('C');
 
     }
 }

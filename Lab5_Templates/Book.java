@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class Book implements Comparable<Book> {
     private String title;
     private int rating;
@@ -10,7 +12,7 @@ public class Book implements Comparable<Book> {
     @Override
     public int compareTo(Book other) {
         // TODO: Implement comparison by rating
-        return 0;
+        return Integer.compare(this.rating, other.rating);
     }
 
     public String toString() {
@@ -19,5 +21,18 @@ public class Book implements Comparable<Book> {
 
     public static void main(String[] args) {
         // TODO: Add test code here
+        Book[] books = {
+            new Book("Book A", 5),
+            new Book("Book B", 2),
+            new Book("Book C", 4)
+        };
+
+        System.out.println("Before: " + Arrays.toString(books));
+
+        Arrays.sort(books);
+
+        System.out.println("After: " + Arrays.toString(books));
+
+
     }
 }

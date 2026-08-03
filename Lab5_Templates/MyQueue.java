@@ -5,16 +5,23 @@ public class MyQueue<E> {
 
     public void enqueue(E item) {
         // TODO: Implement enqueue
+        list.addLast(item);
     }
 
     public E dequeue() {
         // TODO: Implement dequeue
-        return null;
+        if(isEmpty())
+            return null;
+
+        return list.removeFirst();
     }
 
     public E peek() {
         // TODO: Implement peek
-        return null;
+        if(isEmpty())
+            return null;
+
+        return list.getFirst();
     }
 
     public boolean isEmpty() {
@@ -31,5 +38,19 @@ public class MyQueue<E> {
 
     public static void main(String[] args) {
         // TODO: Add test code here
+        MyQueue<String> queue = new MyQueue<>();
+        //en
+        queue.enqueue("A");
+        System.out.println(queue);
+
+        queue.enqueue("B");
+        System.out.println(queue);
+
+        queue.enqueue("C");
+        System.out.println(queue);
+        //DQ :)
+        System.out.println(queue.dequeue());
+        System.out.println(queue.dequeue());
+        System.out.println(queue.dequeue());
     }
 }
